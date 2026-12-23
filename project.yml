@@ -1,0 +1,77 @@
+# XcodeGen spec. CI (macOS runner) runs `xcodegen generate` to produce ChatAI.xcodeproj.
+# Deployment target is iOS 26.0 because the app is built on Apple's Foundation Models framework.
+name: ChatAI
+options:
+  bundleIdPrefix: com.digitalamit4
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+targets:
+  ChatAI:
+    type: application
+    platform: iOS
+    sources:
+      - path: ChatAI
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.digitalamit4.chatai
+        PRODUCT_NAME: ChatAI
+        MARKETING_VERSION: 1.0.0
+        CURRENT_PROJECT_VERSION: 1
+        TARGETED_DEVICE_FAMILY: "1"
+        IPHONEOS_DEPLOYMENT_TARGET: "26.0"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: "Chat AI"
+        INFOPLIST_KEY_NSCameraUsageDescription: "Chat AI uses the camera to read text from a photo you want to ask about."
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: "Chat AI uses the microphone so you can speak your messages."
+        INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: "Chat AI turns your speech into text, on your iPhone where available."
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+  ChatAITests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [ChatAITests]
+    dependencies:
+      - target: ChatAI
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        IPHONEOS_DEPLOYMENT_TARGET: "26.0"
+        PRODUCT_BUNDLE_IDENTIFIER: com.digitalamit4.chatai.tests
+  ChatAIUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [ChatAIUITests]
+    dependencies:
+      - target: ChatAI
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        IPHONEOS_DEPLOYMENT_TARGET: "26.0"
+        PRODUCT_BUNDLE_IDENTIFIER: com.digitalamit4.chatai.uitests
+        TEST_TARGET_NAME: ChatAI
+schemes:
+  ChatAI:
+    build:
+      targets:
+        ChatAI: all
+        ChatAITests: [test]
+        ChatAIUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - ChatAITests
+        - ChatAIUITests
+    archive:
+      config: Release
