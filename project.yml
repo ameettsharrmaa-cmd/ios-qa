@@ -1,0 +1,73 @@
+# XcodeGen spec. CI (macOS runner) runs `xcodegen generate` to produce PocketLingua.xcodeproj.
+name: PocketLingua
+options:
+  bundleIdPrefix: com.digitalamit4
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+targets:
+  PocketLingua:
+    type: application
+    platform: iOS
+    sources:
+      - path: PocketLingua
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.digitalamit4.pocketlingua
+        PRODUCT_NAME: PocketLingua
+        MARKETING_VERSION: 1.0.0
+        CURRENT_PROJECT_VERSION: 1
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: PocketLingua
+        INFOPLIST_KEY_NSCameraUsageDescription: "PocketLingua uses the camera to take a photo of text you want to translate."
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: "PocketLingua listens while you speak so it can translate your words and mix in new ones."
+        INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: "PocketLingua turns your speech into text on your iPhone so it can translate it and check your pronunciation."
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.travel
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+  PocketLinguaTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [PocketLinguaTests]
+    dependencies:
+      - target: PocketLingua
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.digitalamit4.pocketlingua.tests
+  PocketLinguaUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [PocketLinguaUITests]
+    dependencies:
+      - target: PocketLingua
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.digitalamit4.pocketlingua.uitests
+        TEST_TARGET_NAME: PocketLingua
+schemes:
+  PocketLingua:
+    build:
+      targets:
+        PocketLingua: all
+        PocketLinguaTests: [test]
+        PocketLinguaUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - PocketLinguaTests
+        - PocketLinguaUITests
+    archive:
+      config: Release
