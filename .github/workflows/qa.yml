@@ -1,4 +1,5 @@
 name: QA
+run-name: ${{ inputs.branch }} ${{ inputs.only }}
 on:
   workflow_dispatch:
     inputs:
