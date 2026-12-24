@@ -1,0 +1,77 @@
+# XcodeGen spec. CI (macOS runner) runs `xcodegen generate` to produce MileLog.xcodeproj.
+name: MileLog
+options:
+  bundleIdPrefix: com.digitalamit4
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+targets:
+  MileLog:
+    type: application
+    platform: iOS
+    sources:
+      - path: MileLog
+    info:
+      path: MileLog/Info.plist
+      properties:
+        UIBackgroundModes: [location]
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.digitalamit4.milelog
+        PRODUCT_NAME: MileLog
+        MARKETING_VERSION: 1.0.0
+        CURRENT_PROJECT_VERSION: 1
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: MileLog
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "MileLog measures the distance of a drive after you tap Start Drive. Locations stay on your iPhone."
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.finance
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+  MileLogTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [MileLogTests]
+    dependencies:
+      - target: MileLog
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.digitalamit4.milelog.tests
+  MileLogUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [MileLogUITests]
+    dependencies:
+      - target: MileLog
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.digitalamit4.milelog.uitests
+        TEST_TARGET_NAME: MileLog
+schemes:
+  MileLog:
+    build:
+      targets:
+        MileLog: all
+        MileLogTests: [test]
+        MileLogUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - MileLogTests
+        - MileLogUITests
+    archive:
+      config: Release

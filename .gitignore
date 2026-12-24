@@ -1,0 +1,7 @@
+*.xcodeproj/
+DerivedData/
+build/
+.DS_Store
+*.xcresult
+node_modules/
+MileLog/Info.plist
