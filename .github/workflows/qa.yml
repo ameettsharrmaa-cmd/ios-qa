@@ -1,0 +1,40 @@
+name: QA
+run-name: ${{ inputs.branch }} ${{ inputs.only }}
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: "App branch, e.g. app/pdfeditor"
+        required: true
+      only:
+        description: "Optional test filter"
+        required: false
+        default: ""
+      runner:
+        description: "Runner label"
+        required: false
+        default: "macos-15"
+jobs:
+  qa:
+    runs-on: ${{ inputs.runner || 'macos-15' }}
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+      - name: Use newest Xcode
+        run: |
+          XC=$(ls -d /Applications/Xcode_*.app | grep -viE "beta|rc" | sort -V | tail -n1)
+          sudo xcode-select -s "$XC/Contents/Developer"
+      - name: Build + all tests
+        env:
+          ONLY: ${{ inputs.only }}
+        run: bash ci/qa.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-results
+          path: |
+            qa-screenshots/
+            build.log
+            test.log
