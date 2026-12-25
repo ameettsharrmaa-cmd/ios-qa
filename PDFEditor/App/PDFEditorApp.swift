@@ -1,0 +1,79 @@
+import SwiftUI
+import UIKit
+
+@main
+struct PDFEditorApp: App {
+    @StateObject private var library = LibraryStore()
+    @StateObject private var pro = ProStore()
+
+    var body: some Scene {
+        WindowGroup {
+            LibraryView()
+                .environmentObject(library)
+                .environmentObject(pro)
+                .task { await pro.load() }
+        }
+    }
+}
+
+struct ShareSheet: UIViewControllerRepresentable {
+    let items: [Any]
+    func makeUIViewController(context: Context) -> UIActivityViewController {
+        UIActivityViewController(activityItems: items, applicationActivities: nil)
+    }
+    func updateUIViewController(_ controller: UIActivityViewController, context: Context) {}
+}
+
+struct ExportFile: Identifiable {
+    let url: URL
+    var id: String { url.absoluteString }
+}
+
+enum Bytes {
+    static func string(_ n: Int64) -> String { ByteCountFormatter.string(fromByteCount: n, countStyle: .file) }
+}
+
+@MainActor
+enum Haptics {
+    static func success() { UINotificationFeedbackGenerator().notificationOccurred(.success) }
+    static func warning() { UINotificationFeedbackGenerator().notificationOccurred(.warning) }
+    static func tap() { UIImpactFeedbackGenerator(style: .light).impactOccurred() }
+}
+
+/// A short message that slides in at the top and hides itself.
+struct ToastModifier: ViewModifier {
+    @Binding var message: String?
+
+    func body(content: Content) -> some View {
+        content.overlay(alignment: .top) {
+            if let message {
+                HStack(spacing: 8) {
+                    Image(systemName: "checkmark.circle.fill")
+                        .foregroundStyle(Color.accentColor)
+                        .accessibilityHidden(true)
+                    Text(message)
+                        .font(.subheadline.weight(.semibold))
+                        .accessibilityAddTraits(.isStaticText)
+                        .accessibilityIdentifier("toast")
+                }
+                .padding(.horizontal, 14)
+                .padding(.vertical, 9)
+                .background(.regularMaterial, in: Capsule())
+                .shadow(color: .black.opacity(0.12), radius: 8, y: 3)
+                .padding(.top, 8)
+                .allowsHitTesting(false) // never block the toolbar buttons under it
+                .transition(.move(edge: .top).combined(with: .opacity))
+                .task(id: message) {
+                    try? await Task.sleep(nanoseconds: 3_200_000_000)
+                    // Also gets here when a newer message took over: that one must stay.
+                    if self.message == message { withAnimation { self.message = nil } }
+                }
+            }
+        }
+        .animation(.easeInOut(duration: 0.25), value: message)
+    }
+}
+
+extension View {
+    func toast(_ message: Binding<String?>) -> some View { modifier(ToastModifier(message: message)) }
+}
