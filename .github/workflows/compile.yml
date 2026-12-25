@@ -1,0 +1,45 @@
+name: Compile check
+# Builds several apps (and their tests) in one job, without running anything. Cheap way to find compile errors.
+on:
+  workflow_dispatch:
+    inputs:
+      apps:
+        description: "Space separated app names, e.g. keyguard voxnote"
+        required: true
+      runner:
+        description: "Runner label"
+        required: false
+        default: "macos-15"
+jobs:
+  compile:
+    runs-on: ${{ inputs.runner || 'macos-15' }}
+    timeout-minutes: 75
+    steps:
+      - name: Build each app
+        env:
+          APPS: ${{ inputs.apps }}
+          TOKEN: ${{ github.token }}
+        run: |
+          XC=$(ls -d /Applications/Xcode_*.app | grep -viE "beta|rc" | sort -V | tail -n1)
+          sudo xcode-select -s "$XC/Contents/Developer"; xcodebuild -version
+          command -v xcodegen >/dev/null || brew install xcodegen >/dev/null
+          mkdir -p logs; bad=0
+          for a in $APPS; do
+            [[ "$a" =~ ^[a-z]+$ ]] || continue
+            start=$(date +%s)
+            git clone -q --depth 1 -b "app/$a" "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" "src/$a" || { echo "$a: NO BRANCH" | tee -a logs/summary.txt; bad=1; continue; }
+            rc=0; ( cd "src/$a" && xcodegen generate >/dev/null && P=$(ls -d *.xcodeproj | head -1) && \
+              xcodebuild build-for-testing -project "$P" -scheme "${P%.xcodeproj}" -destination 'generic/platform=iOS Simulator' \
+                -derivedDataPath DD ARCHS=$(uname -m) ONLY_ACTIVE_ARCH=NO COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO ) > "logs/$a.log" 2>&1 || rc=$?
+            if [ $rc = 0 ]; then r=OK; else r=FAILED; bad=1; fi
+            echo "$a: $r ($(( $(date +%s) - start ))s)" | tee -a logs/summary.txt
+            if [ $rc != 0 ]; then grep -E "error:" "logs/$a.log" | sort -u | head -40 || true; fi
+            rm -rf "src/$a"
+          done
+          exit $bad
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compile-logs
+          path: logs/
