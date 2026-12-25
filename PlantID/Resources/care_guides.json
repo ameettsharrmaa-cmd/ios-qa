@@ -1,0 +1,793 @@
+[
+  {
+    "commonName": "Swiss cheese plant",
+    "scientificName": "Monstera deliciosa",
+    "synonyms": [],
+    "light": "Bright indirect light",
+    "water": "Water when the top 2–3 cm of soil is dry",
+    "humidity": "Average to moderate humidity",
+    "waterEveryDays": 7,
+    "toxicToCats": true,
+    "toxicToDogs": true,
+    "note": "Give it a moss pole to climb."
+  },
+  {
+    "commonName": "Swiss cheese vine",
+    "scientificName": "Monstera adansonii",
+    "synonyms": [],
+    "light": "Bright indirect light",
+    "water": "Water when the top 2–3 cm of soil is dry",
+    "humidity": "Likes high humidity: group plants or use a humidifier",
+    "waterEveryDays": 6,
+    "toxicToCats": true,
+    "toxicToDogs": true,
+    "note": "Trails or climbs; likes humidity."
+  },
+  {
+    "commonName": "Golden pothos",
+    "scientificName": "Epipremnum aureum",
+    "synonyms": [
+      "Scindapsus aureus"
+    ],
+    "light": "Low to bright indirect light; tolerates low light",
+    "water": "Water when the top 2–3 cm of soil is dry",
+    "humidity": "Average room humidity is fine",
+    "waterEveryDays": 7,
+    "toxicToCats": true,
+    "toxicToDogs": true,
+    "note": "Very forgiving; trim to keep it bushy."
+  },
+  {
+    "commonName": "Satin pothos",
+    "scientificName": "Scindapsus pictus",
+    "synonyms": [],
+    "light": "Medium to bright indirect light",
+    "water": "Water when the top 2–3 cm of soil is dry",
+    "humidity": "Average to moderate humidity",
+    "waterEveryDays": 8,
+    "toxicToCats": true,
+    "toxicToDogs": true,
+    "note": "Leaves curl when it is thirsty."
+  },
+  {
+    "commonName": "Snake plant",
+    "scientificName": "Dracaena trifasciata",
+    "synonyms": [
+      "Sansevieria trifasciata"
+    ],
+    "light": "Low to bright indirect light; tolerates low light",
+    "water": "Let the soil dry out completely between waterings",
+    "humidity": "Average room humidity is fine",
+    "waterEveryDays": 18,
+    "toxicToCats": true,
+    "toxicToDogs": true,
+    "note": "Overwatering is the main risk."
+  },
+  {
+    "commonName": "ZZ plant",
+    "scientificName": "Zamioculcas zamiifolia",
+    "synonyms": [],
+    "light": "Low to bright indirect light; tolerates low light",
+    "water": "Let the soil dry out completely between waterings",
+    "humidity": "Average room humidity is fine",
+    "waterEveryDays": 18,
+    "toxicToCats": true,
+    "toxicToDogs": true,
+    "note": "Stores water in its rhizomes."
+  },
+  {
+    "commonName": "Peace lily",
+    "scientificName": "Spathiphyllum wallisii",
+    "synonyms": [],
+    "light": "Low to bright indirect light; tolerates low light",
+    "water": "Keep the soil lightly moist, never soggy",
+    "humidity": "Likes high humidity: group plants or use a humidifier",
+    "waterEveryDays": 5,
+    "toxicToCats": true,
+    "toxicToDogs": true,
+    "note": "Droops when dry and recovers after watering."
+  },
+  {
+    "commonName": "Spider plant",
+    "scientificName": "Chlorophytum comosum",
+    "synonyms": [],
+    "light": "Medium to bright indirect light",
+    "water": "Water when the top 2–3 cm of soil is dry",
+    "humidity": "Average room humidity is fine",
+    "waterEveryDays": 6,
+    "toxicToCats": false,
+    "toxicToDogs": false,
+    "note": "Produces baby plantlets you can root."
+  },
+  {
+    "commonName": "Fiddle-leaf fig",
+    "scientificName": "Ficus lyrata",
+    "synonyms": [],
+    "light": "Bright light with some direct sun",
+    "water": "Water when the top 2–3 cm of soil is dry",
+    "humidity": "Average to moderate humidity",
+    "waterEveryDays": 8,
+    "toxicToCats": true,
+    "toxicToDogs": true,
+    "note": "Dislikes being moved and cold drafts."
+  },
+  {
+    "commonName": "Rubber plant",
+    "scientificName": "Ficus elastica",
+    "synonyms": [],
+    "light": "Bright indirect light",
+    "water": "Water when the top 2–3 cm of soil is dry",
+    "humidity": "Average room humidity is fine",
+    "waterEveryDays": 9,
+    "toxicToCats": true,
+    "toxicToDogs": true,
+    "note": "Wipe the leaves to keep them glossy."
+  },
+  {
+    "commonName": "Weeping fig",
+    "scientificName": "Ficus benjamina",
+    "synonyms": [],
+    "light": "Bright indirect light",
+    "water": "Water when the top 2–3 cm of soil is dry",
+    "humidity": "Average to moderate humidity",
+    "waterEveryDays": 7,
+    "toxicToCats": true,
+    "toxicToDogs": true,
+    "note": "Drops leaves when moved; keep it in one spot."
+  },
+  {
+    "commonName": "Creeping fig",
+    "scientificName": "Ficus pumila",
+    "synonyms": [],
+    "light": "Medium to bright indirect light",
+    "water": "Keep the soil lightly moist, never soggy",
+    "humidity": "Likes high humidity: group plants or use a humidifier",
+    "waterEveryDays": 5,
+    "toxicToCats": true,
+    "toxicToDogs": true,
+    "note": "Do not let it dry out fully."
+  },
+  {
+    "commonName": "Heartleaf philodendron",
+    "scientificName": "Philodendron hederaceum",
+    "synonyms": [
+      "Philodendron scandens"
+    ],
+    "light": "Low to bright indirect light; tolerates low light",
+    "water": "Water when the top 2–3 cm of soil is dry",
+    "humidity": "Average to moderate humidity",
+    "waterEveryDays": 7,
+    "toxicToCats": true,
+    "toxicToDogs": true,
+    "note": "Easy trailing plant."
+  },
+  {
+    "commonName": "Lacy tree philodendron",
+    "scientificName": "Thaumatophyllum bipinnatifidum",
+    "synonyms": [
+      "Philodendron bipinnatifidum",
+      "Philodendron selloum"
+    ],
+    "light": "Bright indirect light",
+    "water": "Water when the top 2–3 cm of soil is dry",
+    "humidity": "Average to moderate humidity",
+    "waterEveryDays": 7,
+    "toxicToCats": true,
+    "toxicToDogs": true,
+    "note": "Grows large; give it space."
+  },
+  {
+    "commonName": "Blushing philodendron",
+    "scientificName": "Philodendron erubescens",
+    "synonyms": [],
+    "light": "Bright indirect light",
+    "water": "Water when the top 2–3 cm of soil is dry",
+    "humidity": "Average to moderate humidity",
+    "waterEveryDays": 7,
+    "toxicToCats": true,
+    "toxicToDogs": true,
+    "note": "Climbs with support."
+  },
+  {
+    "commonName": "Aloe vera",
+    "scientificName": "Aloe vera",
+    "synonyms": [
+      "Aloe barbadensis"
+    ],
+    "light": "Full sun: a south- or west-facing window",
+    "water": "Let the soil dry out completely between waterings",
+    "humidity": "Average room humidity is fine",
+    "waterEveryDays": 18,
+    "toxicToCats": true,
+    "toxicToDogs": true,
+    "note": "Use a gritty, fast-draining mix."
+  },
+  {
+    "commonName": "Corn plant",
+    "scientificName": "Dracaena fragrans",
+    "synonyms": [],
+    "light": "Low to bright indirect light; tolerates low light",
+    "water": "Water when the top half of the soil is dry",
+    "humidity": "Average to moderate humidity",
+    "waterEveryDays": 10,
+    "toxicToCats": true,
+    "toxicToDogs": true,
+    "note": "Brown tips often mean tap water or dry air."
+  },
+  {
+    "commonName": "Dragon tree",
+    "scientificName": "Dracaena marginata",
+    "synonyms": [
+      "Dracaena reflexa var. angustifolia"
+    ],
+    "light": "Medium to bright indirect light",
+    "water": "Water when the top half of the soil is dry",
+    "humidity": "Average room humidity is fine",
+    "waterEveryDays": 10,
+    "toxicToCats": true,
+    "toxicToDogs": true,
+    "note": "Tolerates some neglect."
+  },
+  {
+    "commonName": "Lucky bamboo",
+    "scientificName": "Dracaena sanderiana",
+    "synonyms": [
+      "Dracaena braunii"
+    ],
+    "light": "Low to bright indirect light; tolerates low light",
+    "water": "Keep roots covered with fresh water; change it weekly",
+    "humidity": "Average room humidity is fine",
+    "waterEveryDays": 7,
+    "toxicToCats": true,
+    "toxicToDogs": true,
+    "note": "Use filtered or rain water if tips brown."
+  },
+  {
+    "commonName": "Orbifolia",
+    "scientificName": "Goeppertia orbifolia",
+    "synonyms": [
+      "Calathea orbifolia"
+    ],
+    "light": "Medium to bright indirect light",
+    "water": "Keep the soil lightly moist, never soggy",
+    "humidity": "Likes high humidity: group plants or use a humidifier",
+    "waterEveryDays": 5,
+    "toxicToCats": false,
+    "toxicToDogs": false,
+    "note": "Sensitive to hard water and dry air."
+  },
+  {
+    "commonName": "Rattlesnake plant",
+    "scientificName": "Goeppertia insignis",
+    "synonyms": [
+      "Calathea lancifolia"
+    ],
+    "light": "Medium to bright indirect light",
+    "water": "Keep the soil lightly moist, never soggy",
+    "humidity": "Likes high humidity: group plants or use a humidifier",
+    "waterEveryDays": 5,
+    "toxicToCats": false,
+    "toxicToDogs": false,
+    "note": "Leaves fold up at night."
+  },
+  {
+    "commonName": "Prayer plant",
+    "scientificName": "Maranta leuconeura",
+    "synonyms": [],
+    "light": "Medium to bright indirect light",
+    "water": "Keep the soil lightly moist, never soggy",
+    "humidity": "Likes high humidity: group plants or use a humidifier",
+    "waterEveryDays": 5,
+    "toxicToCats": false,
+    "toxicToDogs": false,
+    "note": "Leaves rise at night like praying hands."
+  },
+  {
+    "commonName": "Parlor palm",
+    "scientificName": "Chamaedorea elegans",
+    "synonyms": [],
+    "light": "Low to bright indirect light; tolerates low light",
+    "water": "Water when the top 2–3 cm of soil is dry",
+    "humidity": "Average to moderate humidity",
+    "waterEveryDays": 7,
+    "toxicToCats": false,
+    "toxicToDogs": false,
+    "note": "Slow-growing and shade tolerant."
+  },
+  {
+    "commonName": "Areca palm",
+    "scientificName": "Dypsis lutescens",
+    "synonyms": [
+      "Chrysalidocarpus lutescens"
+    ],
+    "light": "Bright indirect light",
+    "water": "Water when the top 2–3 cm of soil is dry",
+    "humidity": "Average to moderate humidity",
+    "waterEveryDays": 7,
+    "toxicToCats": false,
+    "toxicToDogs": false,
+    "note": "Dislikes salty or hard water."
+  },
+  {
+    "commonName": "Kentia palm",
+    "scientificName": "Howea forsteriana",
+    "synonyms": [],
+    "light": "Low to bright indirect light; tolerates low light",
+    "water": "Water when the top 2–3 cm of soil is dry",
+    "humidity": "Average room humidity is fine",
+    "waterEveryDays": 9,
+    "toxicToCats": false,
+    "toxicToDogs": false,
+    "note": "Tolerant, slow-growing palm."
+  },
+  {
+    "commonName": "Lady palm",
+    "scientificName": "Rhapis excelsa",
+    "synonyms": [],
+    "light": "Medium to bright indirect light",
+    "water": "Water when the top 2–3 cm of soil is dry",
+    "humidity": "Average to moderate humidity",
+    "waterEveryDays": 8,
+    "toxicToCats": false,
+    "toxicToDogs": false,
+    "note": "Handles lower light well."
+  },
+  {
+    "commonName": "Ponytail palm",
+    "scientificName": "Beaucarnea recurvata",
+    "synonyms": [],
+    "light": "Bright light with some direct sun",
+    "water": "Let the soil dry out completely between waterings",
+    "humidity": "Average room humidity is fine",
+    "waterEveryDays": 18,
+    "toxicToCats": false,
+    "toxicToDogs": false,
+    "note": "Its swollen base stores water."
+  },
+  {
+    "commonName": "Sago palm",
+    "scientificName": "Cycas revoluta",
+    "synonyms": [],
+    "light": "Bright light with some direct sun",
+    "water": "Let the soil dry out completely between waterings",
+    "humidity": "Average room humidity is fine",
+    "waterEveryDays": 14,
+    "toxicToCats": true,
+    "toxicToDogs": true,
+    "note": "Severely toxic to pets: all parts, especially seeds."
+  },
+  {
+    "commonName": "Boston fern",
+    "scientificName": "Nephrolepis exaltata",
+    "synonyms": [],
+    "light": "Medium to bright indirect light",
+    "water": "Keep the soil lightly moist, never soggy",
+    "humidity": "Likes high humidity: group plants or use a humidifier",
+    "waterEveryDays": 4,
+    "toxicToCats": false,
+    "toxicToDogs": false,
+    "note": "Mist or use a pebble tray in dry rooms."
+  },
+  {
+    "commonName": "Maidenhair fern",
+    "scientificName": "Adiantum raddianum",
+    "synonyms": [],
+    "light": "Medium to bright indirect light",
+    "water": "Keep the soil lightly moist, never soggy",
+    "humidity": "Likes high humidity: group plants or use a humidifier",
+    "waterEveryDays": 3,
+    "toxicToCats": false,
+    "toxicToDogs": false,
+    "note": "Never let it dry out."
+  },
+  {
+    "commonName": "Staghorn fern",
+    "scientificName": "Platycerium bifurcatum",
+    "synonyms": [],
+    "light": "Bright indirect light",
+    "water": "Soak the mount when it feels light and dry",
+    "humidity": "Likes high humidity: group plants or use a humidifier",
+    "waterEveryDays": 7,
+    "toxicToCats": false,
+    "toxicToDogs": false,
+    "note": "Usually grown mounted on a board."
+  },
+  {
+    "commonName": "Asparagus fern",
+    "scientificName": "Asparagus setaceus",
+    "synonyms": [
+      "Asparagus plumosus"
+    ],
+    "light": "Medium to bright indirect light",
+    "water": "Keep the soil lightly moist, never soggy",
+    "humidity": "Average to moderate humidity",
+    "waterEveryDays": 5,
+    "toxicToCats": true,
+    "toxicToDogs": true,
+    "note": "Berries are especially harmful to pets."
+  },
+  {
+    "commonName": "Chinese evergreen",
+    "scientificName": "Aglaonema commutatum",
+    "synonyms": [],
+    "light": "Low to bright indirect light; tolerates low light",
+    "water": "Water when the top 2–3 cm of soil is dry",
+    "humidity": "Average to moderate humidity",
+    "waterEveryDays": 8,
+    "toxicToCats": true,
+    "toxicToDogs": true,
+    "note": "Keep away from cold drafts."
+  },
+  {
+    "commonName": "Dumb cane",
+    "scientificName": "Dieffenbachia seguine",
+    "synonyms": [
+      "Dieffenbachia maculata",
+      "Dieffenbachia amoena"
+    ],
+    "light": "Medium to bright indirect light",
+    "water": "Water when the top 2–3 cm of soil is dry",
+    "humidity": "Average to moderate humidity",
+    "waterEveryDays": 7,
+    "toxicToCats": true,
+    "toxicToDogs": true,
+    "note": "Sap irritates the mouth and skin."
+  },
+  {
+    "commonName": "English ivy",
+    "scientificName": "Hedera helix",
+    "synonyms": [],
+    "light": "Medium to bright indirect light",
+    "water": "Water when the top 2–3 cm of soil is dry",
+    "humidity": "Average to moderate humidity",
+    "waterEveryDays": 6,
+    "toxicToCats": true,
+    "toxicToDogs": true,
+    "note": "Prefers cooler rooms."
+  },
+  {
+    "commonName": "Jade plant",
+    "scientificName": "Crassula ovata",
+    "synonyms": [],
+    "light": "Bright light with some direct sun",
+    "water": "Let the soil dry out completely between waterings",
+    "humidity": "Average room humidity is fine",
+    "waterEveryDays": 16,
+    "toxicToCats": true,
+    "toxicToDogs": true,
+    "note": "Water less in winter."
+  },
+  {
+    "commonName": "Christmas cactus",
+    "scientificName": "Schlumbergera truncata",
+    "synonyms": [
+      "Schlumbergera bridgesii",
+      "Schlumbergera × buckleyi"
+    ],
+    "light": "Bright indirect light",
+    "water": "Water when the top 2–3 cm of soil is dry",
+    "humidity": "Average to moderate humidity",
+    "waterEveryDays": 8,
+    "toxicToCats": false,
+    "toxicToDogs": false,
+    "note": "Cool nights help it bloom."
+  },
+  {
+    "commonName": "Moth orchid",
+    "scientificName": "Phalaenopsis",
+    "synonyms": [
+      "Phalaenopsis amabilis"
+    ],
+    "light": "Bright indirect light",
+    "water": "Water when the roots turn silvery, about weekly",
+    "humidity": "Average to moderate humidity",
+    "waterEveryDays": 7,
+    "toxicToCats": false,
+    "toxicToDogs": false,
+    "note": "Grow in bark, not soil."
+  },
+  {
+    "commonName": "Baby rubber plant",
+    "scientificName": "Peperomia obtusifolia",
+    "synonyms": [],
+    "light": "Medium to bright indirect light",
+    "water": "Water when the top half of the soil is dry",
+    "humidity": "Average room humidity is fine",
+    "waterEveryDays": 10,
+    "toxicToCats": false,
+    "toxicToDogs": false,
+    "note": "Thick leaves store water."
+  },
+  {
+    "commonName": "Emerald ripple peperomia",
+    "scientificName": "Peperomia caperata",
+    "synonyms": [],
+    "light": "Medium to bright indirect light",
+    "water": "Water when the top half of the soil is dry",
+    "humidity": "Average to moderate humidity",
+    "waterEveryDays": 9,
+    "toxicToCats": false,
+    "toxicToDogs": false,
+    "note": "Compact; good for shelves."
+  },
+  {
+    "commonName": "Chinese money plant",
+    "scientificName": "Pilea peperomioides",
+    "synonyms": [],
+    "light": "Bright indirect light",
+    "water": "Water when the top 2–3 cm of soil is dry",
+    "humidity": "Average room humidity is fine",
+    "waterEveryDays": 7,
+    "toxicToCats": false,
+    "toxicToDogs": false,
+    "note": "Rotate weekly to keep it upright."
+  },
+  {
+    "commonName": "Wandering dude",
+    "scientificName": "Tradescantia zebrina",
+    "synonyms": [],
+    "light": "Bright indirect light",
+    "water": "Water when the top 2–3 cm of soil is dry",
+    "humidity": "Average to moderate humidity",
+    "waterEveryDays": 6,
+    "toxicToCats": true,
+    "toxicToDogs": true,
+    "note": "Sap can irritate pets’ skin."
+  },
+  {
+    "commonName": "Arrowhead plant",
+    "scientificName": "Syngonium podophyllum",
+    "synonyms": [],
+    "light": "Medium to bright indirect light",
+    "water": "Water when the top 2–3 cm of soil is dry",
+    "humidity": "Average to moderate humidity",
+    "waterEveryDays": 7,
+    "toxicToCats": true,
+    "toxicToDogs": true,
+    "note": "Pinch tips for a fuller plant."
+  },
+  {
+    "commonName": "Bird of paradise",
+    "scientificName": "Strelitzia reginae",
+    "synonyms": [],
+    "light": "Bright light with some direct sun",
+    "water": "Water when the top 2–3 cm of soil is dry",
+    "humidity": "Average to moderate humidity",
+    "waterEveryDays": 8,
+    "toxicToCats": true,
+    "toxicToDogs": true,
+    "note": "Needs lots of light to flower."
+  },
+  {
+    "commonName": "Elephant ear",
+    "scientificName": "Alocasia × amazonica",
+    "synonyms": [
+      "Alocasia amazonica",
+      "Alocasia sanderiana"
+    ],
+    "light": "Bright indirect light",
+    "water": "Keep the soil lightly moist, never soggy",
+    "humidity": "Likes high humidity: group plants or use a humidifier",
+    "waterEveryDays": 5,
+    "toxicToCats": true,
+    "toxicToDogs": true,
+    "note": "May go dormant in winter."
+  },
+  {
+    "commonName": "Flamingo flower",
+    "scientificName": "Anthurium andraeanum",
+    "synonyms": [],
+    "light": "Bright indirect light",
+    "water": "Water when the top 2–3 cm of soil is dry",
+    "humidity": "Likes high humidity: group plants or use a humidifier",
+    "waterEveryDays": 7,
+    "toxicToCats": true,
+    "toxicToDogs": true,
+    "note": "Blooms most of the year in good light."
+  },
+  {
+    "commonName": "Wax plant",
+    "scientificName": "Hoya carnosa",
+    "synonyms": [],
+    "light": "Bright indirect light",
+    "water": "Let the soil dry out completely between waterings",
+    "humidity": "Average to moderate humidity",
+    "waterEveryDays": 12,
+    "toxicToCats": false,
+    "toxicToDogs": false,
+    "note": "Do not cut off old flower spurs."
+  },
+  {
+    "commonName": "Zebra haworthia",
+    "scientificName": "Haworthiopsis attenuata",
+    "synonyms": [
+      "Haworthia attenuata",
+      "Haworthia fasciata"
+    ],
+    "light": "Bright light with some direct sun",
+    "water": "Let the soil dry out completely between waterings",
+    "humidity": "Average room humidity is fine",
+    "waterEveryDays": 16,
+    "toxicToCats": false,
+    "toxicToDogs": false,
+    "note": "Small succulent for sunny sills."
+  },
+  {
+    "commonName": "Mexican snowball",
+    "scientificName": "Echeveria elegans",
+    "synonyms": [],
+    "light": "Full sun: a south- or west-facing window",
+    "water": "Let the soil dry out completely between waterings",
+    "humidity": "Average room humidity is fine",
+    "waterEveryDays": 14,
+    "toxicToCats": false,
+    "toxicToDogs": false,
+    "note": "Stretches when light is too low."
+  },
+  {
+    "commonName": "String of pearls",
+    "scientificName": "Curio rowleyanus",
+    "synonyms": [
+      "Senecio rowleyanus"
+    ],
+    "light": "Bright light with some direct sun",
+    "water": "Let the soil dry out completely between waterings",
+    "humidity": "Average room humidity is fine",
+    "waterEveryDays": 14,
+    "toxicToCats": true,
+    "toxicToDogs": true,
+    "note": "Shrivelled pearls mean it needs water."
+  },
+  {
+    "commonName": "String of hearts",
+    "scientificName": "Ceropegia woodii",
+    "synonyms": [],
+    "light": "Bright indirect light",
+    "water": "Let the soil dry out completely between waterings",
+    "humidity": "Average room humidity is fine",
+    "waterEveryDays": 12,
+    "toxicToCats": false,
+    "toxicToDogs": false,
+    "note": "Trailing vine for hanging pots."
+  },
+  {
+    "commonName": "Money tree",
+    "scientificName": "Pachira aquatica",
+    "synonyms": [
+      "Pachira glabra"
+    ],
+    "light": "Bright indirect light",
+    "water": "Water when the top half of the soil is dry",
+    "humidity": "Average to moderate humidity",
+    "waterEveryDays": 9,
+    "toxicToCats": false,
+    "toxicToDogs": false,
+    "note": "Often sold with braided trunks."
+  },
+  {
+    "commonName": "African violet",
+    "scientificName": "Saintpaulia ionantha",
+    "synonyms": [
+      "Streptocarpus ionanthus"
+    ],
+    "light": "Bright indirect light",
+    "water": "Keep evenly moist; water from below with room-temperature water",
+    "humidity": "Average to moderate humidity",
+    "waterEveryDays": 5,
+    "toxicToCats": false,
+    "toxicToDogs": false,
+    "note": "Avoid wetting the leaves."
+  },
+  {
+    "commonName": "Rex begonia",
+    "scientificName": "Begonia rex",
+    "synonyms": [],
+    "light": "Medium to bright indirect light",
+    "water": "Water when the top 2–3 cm of soil is dry",
+    "humidity": "Likes high humidity: group plants or use a humidifier",
+    "waterEveryDays": 6,
+    "toxicToCats": true,
+    "toxicToDogs": true,
+    "note": "Roots and tubers are the most toxic parts."
+  },
+  {
+    "commonName": "Croton",
+    "scientificName": "Codiaeum variegatum",
+    "synonyms": [],
+    "light": "Bright light with some direct sun",
+    "water": "Water when the top 2–3 cm of soil is dry",
+    "humidity": "Likes high humidity: group plants or use a humidifier",
+    "waterEveryDays": 6,
+    "toxicToCats": true,
+    "toxicToDogs": true,
+    "note": "Colours fade in low light."
+  },
+  {
+    "commonName": "Flaming Katy",
+    "scientificName": "Kalanchoe blossfeldiana",
+    "synonyms": [],
+    "light": "Bright light with some direct sun",
+    "water": "Let the soil dry out completely between waterings",
+    "humidity": "Average room humidity is fine",
+    "waterEveryDays": 12,
+    "toxicToCats": true,
+    "toxicToDogs": true,
+    "note": "Short days trigger new flowers."
+  },
+  {
+    "commonName": "Florist’s cyclamen",
+    "scientificName": "Cyclamen persicum",
+    "synonyms": [],
+    "light": "Bright indirect light",
+    "water": "Water from below when the top of the soil is dry",
+    "humidity": "Average to moderate humidity",
+    "waterEveryDays": 6,
+    "toxicToCats": true,
+    "toxicToDogs": true,
+    "note": "Prefers a cool room; roots are the most toxic part."
+  },
+  {
+    "commonName": "Nerve plant",
+    "scientificName": "Fittonia albivenis",
+    "synonyms": [
+      "Fittonia verschaffeltii"
+    ],
+    "light": "Medium to bright indirect light",
+    "water": "Keep the soil lightly moist, never soggy",
+    "humidity": "Likes high humidity: group plants or use a humidifier",
+    "waterEveryDays": 4,
+    "toxicToCats": false,
+    "toxicToDogs": false,
+    "note": "Faints dramatically when dry, then recovers."
+  },
+  {
+    "commonName": "Cast iron plant",
+    "scientificName": "Aspidistra elatior",
+    "synonyms": [],
+    "light": "Low to bright indirect light; tolerates low light",
+    "water": "Water when the top half of the soil is dry",
+    "humidity": "Average room humidity is fine",
+    "waterEveryDays": 12,
+    "toxicToCats": false,
+    "toxicToDogs": false,
+    "note": "Thrives on neglect and low light."
+  },
+  {
+    "commonName": "Spineless yucca",
+    "scientificName": "Yucca gigantea",
+    "synonyms": [
+      "Yucca elephantipes"
+    ],
+    "light": "Bright light with some direct sun",
+    "water": "Let the soil dry out completely between waterings",
+    "humidity": "Average room humidity is fine",
+    "waterEveryDays": 14,
+    "toxicToCats": true,
+    "toxicToDogs": true,
+    "note": "Needs strong light indoors."
+  },
+  {
+    "commonName": "Poinsettia",
+    "scientificName": "Euphorbia pulcherrima",
+    "synonyms": [],
+    "light": "Bright indirect light",
+    "water": "Water when the top 2–3 cm of soil is dry",
+    "humidity": "Average to moderate humidity",
+    "waterEveryDays": 7,
+    "toxicToCats": true,
+    "toxicToDogs": true,
+    "note": "Milky sap is mildly irritating."
+  },
+  {
+    "commonName": "Polka dot plant",
+    "scientificName": "Hypoestes phyllostachya",
+    "synonyms": [],
+    "light": "Bright indirect light",
+    "water": "Keep the soil lightly moist, never soggy",
+    "humidity": "Average to moderate humidity",
+    "waterEveryDays": 5,
+    "toxicToCats": false,
+    "toxicToDogs": false,
+    "note": "Pinch back to keep it compact."
+  }
+]

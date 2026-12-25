@@ -1,0 +1,26 @@
+[
+  {
+    "scientificName": "Monstera deliciosa",
+    "commonNames": ["Swiss cheese plant", "Split-leaf philodendron", "Monstera"],
+    "family": "Araceae",
+    "genus": "Monstera",
+    "score": 0.874,
+    "images": []
+  },
+  {
+    "scientificName": "Thaumatophyllum bipinnatifidum",
+    "commonNames": ["Lacy tree philodendron"],
+    "family": "Araceae",
+    "genus": "Thaumatophyllum",
+    "score": 0.061,
+    "images": []
+  },
+  {
+    "scientificName": "Epipremnum aureum",
+    "commonNames": ["Golden pothos", "Devil's ivy"],
+    "family": "Araceae",
+    "genus": "Epipremnum",
+    "score": 0.027,
+    "images": []
+  }
+]
