@@ -1,0 +1,103 @@
+# XcodeGen spec. CI (macOS runner) runs `xcodegen generate` to produce FlowAI.xcodeproj.
+name: FlowAI
+options:
+  bundleIdPrefix: com.digitalamit4
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+targets:
+  FlowAI:
+    type: application
+    platform: iOS
+    sources:
+      - path: FlowAI
+      - path: Shared
+    dependencies:
+      - target: FlowAIKeyboard
+        embed: true
+    entitlements:
+      path: FlowAI/FlowAI.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.digitalamit4.flowai
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.digitalamit4.flowai
+        PRODUCT_NAME: FlowAI
+        MARKETING_VERSION: 1.0.0
+        CURRENT_PROJECT_VERSION: 1
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: SayNeat
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: "SayNeat listens while you dictate so it can turn your speech into polished text."
+        INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: "SayNeat converts your speech to text, on your iPhone whenever it is supported."
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+  FlowAIKeyboard:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: FlowAIKeyboard
+      - path: Shared
+    entitlements:
+      path: FlowAIKeyboard/FlowAIKeyboard.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.digitalamit4.flowai
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.digitalamit4.flowai.keyboard
+        PRODUCT_NAME: FlowAIKeyboard
+        INFOPLIST_FILE: FlowAIKeyboard/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        MARKETING_VERSION: 1.0.0
+        CURRENT_PROJECT_VERSION: 1
+        TARGETED_DEVICE_FAMILY: "1"
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+  FlowAITests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [FlowAITests]
+    dependencies:
+      - target: FlowAI
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.digitalamit4.flowai.tests
+  FlowAIUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [FlowAIUITests]
+    dependencies:
+      - target: FlowAI
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.digitalamit4.flowai.uitests
+        TEST_TARGET_NAME: FlowAI
+schemes:
+  FlowAI:
+    build:
+      targets:
+        FlowAI: all
+        FlowAITests: [test]
+        FlowAIUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - FlowAITests
+        - FlowAIUITests
+    archive:
+      config: Release
