@@ -1,0 +1,134 @@
+import Foundation
+import SwiftUI
+
+/// Persistent "recent files" history, a small JSON list in UserDefaults (the Android RecentFilesStore).
+/// Keyed by path, so opening a file again moves it to the top.
+final class RecentFilesStore {
+    static let key = "recent_files.items"
+    static let limit = 30
+
+    private let defaults: UserDefaults
+
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+    }
+
+    /// Records (or moves to the top) a file the user just opened.
+    func record(url: URL, name: String, format: DocFormat, now: Int64) {
+        let path = AppPaths.relativePath(of: url)
+        let current = all().filter { $0.path != path }
+        let updated = [RecentFile(path: path, name: name, format: format, lastOpened: now)] + current
+        save(Array(updated.prefix(RecentFilesStore.limit)))
+    }
+
+    func all() -> [RecentFile] {
+        guard let raw = defaults.string(forKey: RecentFilesStore.key), let data = raw.data(using: .utf8),
+              let list = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]] else { return [] }
+        var out: [RecentFile] = []
+        for item in list {
+            guard let path = item["uri"] as? String, let name = item["name"] as? String else { continue }
+            let format = DocFormat(rawValue: (item["format"] as? String) ?? "") ?? .unknown
+            let opened: Int64 = (item["lastOpened"] as? NSNumber)?.int64Value ?? 0
+            out.append(RecentFile(path: path, name: name, format: format, lastOpened: opened))
+        }
+        return out
+    }
+
+    func remove(url: URL) {
+        let path = AppPaths.relativePath(of: url)
+        save(all().filter { $0.path != path })
+    }
+
+    func clear() {
+        defaults.removeObject(forKey: RecentFilesStore.key)
+    }
+
+    private func save(_ list: [RecentFile]) {
+        var items: [[String: Any]] = []
+        for file in list {
+            items.append(["uri": file.path, "name": file.name, "format": file.format.rawValue,
+                          "lastOpened": NSNumber(value: file.lastOpened)])
+        }
+        guard let data = try? JSONSerialization.data(withJSONObject: items), let text = String(data: data, encoding: .utf8) else { return }
+        defaults.set(text, forKey: RecentFilesStore.key)
+    }
+}
+
+/// Persistent page bookmarks per document (the Android BookmarkStore).
+final class BookmarkStore {
+    private let defaults: UserDefaults
+
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+    }
+
+    static let prefix = "bm_"
+
+    private func key(_ url: URL) -> String {
+        BookmarkStore.prefix + AppPaths.relativePath(of: url)
+    }
+
+    func get(_ url: URL) -> Set<Int> {
+        let list = defaults.stringArray(forKey: key(url)) ?? []
+        return Set(list.compactMap { Int($0) })
+    }
+
+    @discardableResult
+    func toggle(_ url: URL, page: Int) -> Set<Int> {
+        var current = get(url)
+        if current.contains(page) { current.remove(page) } else { current.insert(page) }
+        defaults.set(current.map { String($0) }.sorted(), forKey: key(url))
+        return current
+    }
+}
+
+/// Single source of truth for whether the user is subscribed (the Android `Subscription` object).
+@MainActor
+final class Subscription: ObservableObject {
+    static let shared = Subscription()
+
+    /// TEMP on Android as well: the paywall is switched off. While false, `entitled()` is always true, so
+    /// Save / Save As / Export / Convert are not gated. Set to true to bring the paywall back.
+    static let PAYWALL_ENABLED = false
+
+    static let key = "subscription.subscribed"
+
+    @Published private(set) var isSubscribed: Bool
+
+    private init() {
+        isSubscribed = UserDefaults.standard.bool(forKey: Subscription.key)
+    }
+
+    func setSubscribed(_ value: Bool) {
+        isSubscribed = value
+        UserDefaults.standard.set(value, forKey: Subscription.key)
+    }
+
+    func reload() {
+        isSubscribed = UserDefaults.standard.bool(forKey: Subscription.key)
+    }
+
+    /// Whether gated features may be used: true if the paywall is off, or the user is subscribed.
+    static func entitled(paywallEnabled: Bool, subscribed: Bool) -> Bool {
+        !paywallEnabled || subscribed
+    }
+
+    func entitled() -> Bool {
+        Subscription.entitled(paywallEnabled: Subscription.PAYWALL_ENABLED, subscribed: isSubscribed)
+    }
+}
+
+/// Runs heavy work off the main thread.
+enum Background {
+    static func run<T>(_ work: @escaping () throws -> T) async throws -> T {
+        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<T, Error>) in
+            DispatchQueue.global(qos: .userInitiated).async {
+                do {
+                    continuation.resume(returning: try work())
+                } catch {
+                    continuation.resume(throwing: error)
+                }
+            }
+        }
+    }
+}

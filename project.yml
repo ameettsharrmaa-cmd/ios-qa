@@ -1,0 +1,75 @@
+# XcodeGen spec. CI (macOS runner) runs `xcodegen generate` to produce AllDocReader.xcodeproj.
+name: AllDocReader
+options:
+  bundleIdPrefix: com.digitalamit4
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+targets:
+  AllDocReader:
+    type: application
+    platform: iOS
+    sources:
+      - path: AllDocReader
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.digitalamit4.alldocreader
+        PRODUCT_NAME: AllDocReader
+        MARKETING_VERSION: 1.0.0
+        CURRENT_PROJECT_VERSION: 1
+        TARGETED_DEVICE_FAMILY: "1"
+        # Document types ("Open in All Doc Reader"), the list of languages and file sharing can't be expressed
+        # with INFOPLIST_KEY_* settings, so they live in Config/Info.plist (outside the sources folder).
+        # GENERATE_INFOPLIST_FILE stays on: Xcode merges the INFOPLIST_KEY_* values below into that file.
+        INFOPLIST_FILE: Config/Info.plist
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: "All Doc Reader"
+        INFOPLIST_KEY_NSCameraUsageDescription: "All Doc Reader uses the camera to scan paper pages into a PDF or Word file. The pictures stay on this device."
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+  AllDocReaderTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [AllDocReaderTests]
+    dependencies:
+      - target: AllDocReader
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.digitalamit4.alldocreader.tests
+  AllDocReaderUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [AllDocReaderUITests]
+    dependencies:
+      - target: AllDocReader
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.digitalamit4.alldocreader.uitests
+        TEST_TARGET_NAME: AllDocReader
+schemes:
+  AllDocReader:
+    build:
+      targets:
+        AllDocReader: all
+        AllDocReaderTests: [test]
+        AllDocReaderUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - AllDocReaderTests
+        - AllDocReaderUITests
+    archive:
+      config: Release
