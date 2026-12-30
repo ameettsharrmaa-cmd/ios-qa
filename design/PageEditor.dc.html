@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scanly page editor</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; position: relative; overflow: hidden; background: #FFFFFF; color: #0F172A">
+<div style="padding: 56px 12px 0; height: 104px; box-sizing: border-box; flex: none; display: flex; align-items: center; gap: 4px">
+<a href="Document.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #0F172A"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a>
+<h1 style="margin: 0; flex: 1; font-size: 18px; font-weight: 700; color: #0F172A">Edit page</h1>
+<a href="Document.dc.html" style="height: 44px; padding: 0 12px; font-size: 16px; font-weight: 700; text-decoration: none; display: flex; align-items: center">Save</a>
+</div>
+<div style="margin: 12px 20px 0; height: 404px; flex: none; border-radius: 22px; background: #E2E8F0; display: flex; align-items: center; justify-content: center">
+<div style="width: 268px; height: 364px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 6px; padding: 28px 24px">
+<div style="font-size: 17px; font-weight: 700; letter-spacing: 1px; color: #0F172A">MEETING NOTES</div>
+<div style="width: 64px; height: 4px; border-radius: 2px; background: #2563EB; margin-top: 8px"></div>
+<div style="display: flex; flex-direction: column; gap: 11px; margin-top: 22px">
+<sc-for list="{{ lines }}" as="line" hint-placeholder-count="12">
+<span style="height: 5px; border-radius: 3px; background: {{ line.c }}; width: {{ line.w }}"></span>
+</sc-for>
+</div>
+</div>
+</div>
+<div style="margin-top: 10px; height: 18px; text-align: center; font-size: 13px; font-weight: 600; color: #475569">Page 1 of 2</div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; padding: 14px 20px 0">
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="5">
+<button aria-pressed="{{ f.on }}" style="border: 0; background: transparent; padding: 3px 0 0; height: 104px; display: flex; flex-direction: column; align-items: center; gap: 7px">
+<span style="width: 54px; height: 66px; box-sizing: border-box; border-radius: 10px; background: {{ f.bg }}; box-shadow: {{ f.ring }}; padding: 10px 8px; display: flex; flex-direction: column; gap: 5px"><span style="height: 5px; border-radius: 2px; background: {{ f.head }}; width: 70%"></span><span style="height: 3px; border-radius: 2px; background: {{ f.line }}"></span><span style="height: 3px; border-radius: 2px; background: {{ f.line }}; width: 80%"></span><span style="height: 3px; border-radius: 2px; background: {{ f.line }}"></span><span style="height: 3px; border-radius: 2px; background: {{ f.line }}; width: 55%"></span></span>
+<span style="font-size: 11px; line-height: 13px; font-weight: 600; color: {{ f.color }}">{{ f.label }}</span>
+</button>
+</sc-for>
+</div>
+<div style="position: absolute; left: 16px; right: 16px; bottom: 24px; height: 76px; border-radius: 26px; background: #FFFFFF; border: 1px solid #E2E8F0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center">
+<sc-for list="{{ actions }}" as="a" hint-placeholder-count="4">
+<button style="position: relative; height: 60px; border: 0; background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; font-size: 12px; font-weight: 600; color: {{ a.color }}">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{ a.color }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ a.icon }}"/></svg>{{ a.label }}
+<sc-if value="{{ a.pro }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 0; right: 8px; font-size: 11px; font-weight: 700; background: #0F172A; color: #FACC15; border-radius: 8px; padding: 2px 6px">PRO</span></sc-if>
+</button>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const g = '#94A3B8';
+const off = { on: 'false', ring: '0 0 0 1px #CBD5E1', color: '#475569' };
+return {
+lines: [
+{ w: '100%', c: g }, { w: '92%', c: g }, { w: '64%', c: g },
+{ w: '40%', c: '#0F172A' }, { w: '100%', c: g }, { w: '86%', c: g }, { w: '95%', c: g }, { w: '52%', c: g },
+{ w: '34%', c: '#0F172A' }, { w: '100%', c: g }, { w: '78%', c: g }, { w: '46%', c: g }
+],
+filters: [
+{ label: 'Original', bg: '#EFE7D6', head: '#57534E', line: '#A8A29E', ...off },
+{ label: 'Grayscale', bg: '#E5E7EB', head: '#4B5563', line: '#9CA3AF', ...off },
+{ label: 'Magic Color', bg: '#FFFFFF', head: '#1D4ED8', line: '#64748B', on: 'true', ring: '0 0 0 3px #2563EB', color: '#1D4ED8' },
+{ label: 'B&W Sharp', bg: '#FFFFFF', head: '#000000', line: '#111827', ...off },
+{ label: 'B&W Clean', bg: '#FFFFFF', head: '#374151', line: '#CBD5E1', ...off }
+],
+actions: [
+{ label: 'Crop', icon: 'M7 3v14h14M3 7h14v14', color: '#0F172A' },
+{ label: 'Rotate', icon: 'M20 12a8 8 0 1 1-2.600-5.900M20 4v5h-5', color: '#0F172A' },
+{ label: 'Sign', icon: 'M3 17c3 0 4-9 6-9s1 7 3 7 2-4 4-4 2 3 5 3M3 21h18', color: '#0F172A', pro: true },
+{ label: 'Delete', icon: 'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13', color: '#B91C1C' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

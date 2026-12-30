@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scanly scan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; position: relative; overflow: hidden; background: #0B1220; color: #FFFFFF">
+<div style="position: absolute; top: 56px; left: 16px; right: 16px; height: 44px; display: flex; align-items: center; gap: 10px">
+<a href="Main.dc.html" aria-label="Close" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: #1E293B; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+<span style="flex: 1"></span>
+<button aria-label="Flash" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: #1E293B; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></button>
+<button style="height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: #2563EB; color: #FFFFFF; font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 4px; background: #FFFFFF"></span>Auto</button>
+</div>
+<div style="position: absolute; top: 116px; left: 0; right: 0; display: flex; justify-content: center">
+<span style="height: 34px; padding: 0 14px; border-radius: 17px; background: #1E293B; color: #FFFFFF; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 4px; background: #4ADE80"></span>Hold steady</span>
+</div>
+<svg aria-hidden="true" width="390" height="480" viewBox="0 0 390 480" fill="none" style="position: absolute; top: 160px; left: 0">
+<rect x="0" y="0" width="390" height="480" fill="#111A2E"/>
+<path d="M0 300l390-40v220H0z" fill="#16213A"/>
+<polygon points="95,70 300,50 335,400 60,430" fill="#F8FAFC"/>
+<path d="M118 112l92-9" stroke="#0F172A" stroke-width="7" stroke-linecap="round"/>
+<path d="M111 157.500l173-17.500M108 186l179-18M106 215l144-15M101 258l193-20M98 287l198-21M96 315l144-15M92 359l211-23" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+<polygon points="95,70 300,50 335,400 60,430" fill="#2563EB" fill-opacity="0.080" stroke="#3B82F6" stroke-width="2"/>
+<path d="M123 67L95 70l-3 28M272 53l28-3 3 28M332 372l3 28-28 3M88 427l-28 3 3-28" stroke="#60A5FA" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="95" cy="70" r="5" fill="#FFFFFF"/><circle cx="300" cy="50" r="5" fill="#FFFFFF"/><circle cx="335" cy="400" r="5" fill="#FFFFFF"/><circle cx="60" cy="430" r="5" fill="#FFFFFF"/>
+</svg>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 180px; box-sizing: border-box; padding: 14px 28px 0; background: #0B1220">
+<div style="text-align: center; font-size: 13px; font-weight: 600; color: #E2E8F0; height: 18px">Page 4</div>
+<div style="margin-top: 10px; height: 84px; display: grid; grid-template-columns: 1fr 84px 1fr; align-items: center">
+<a href="Document.dc.html" aria-label="View 3 scanned pages" style="position: relative; width: 60px; height: 70px; justify-self: start; display: block; text-decoration: none">
+<span style="position: absolute; left: 10px; top: 4px; width: 44px; height: 58px; border-radius: 8px; background: #475569; transform: rotate(9deg)"></span>
+<span style="position: absolute; left: 6px; top: 6px; width: 44px; height: 58px; border-radius: 8px; background: #94A3B8; transform: rotate(4deg)"></span>
+<span style="position: absolute; left: 2px; top: 8px; width: 44px; height: 58px; box-sizing: border-box; border-radius: 8px; background: #FFFFFF; padding: 9px 7px; display: flex; flex-direction: column; gap: 5px"><span style="height: 4px; border-radius: 2px; background: #0F172A; width: 70%"></span><span style="height: 3px; border-radius: 2px; background: #94A3B8"></span><span style="height: 3px; border-radius: 2px; background: #94A3B8; width: 80%"></span><span style="height: 3px; border-radius: 2px; background: #94A3B8; width: 60%"></span></span>
+<span style="position: absolute; right: 0; top: 0; width: 24px; height: 24px; border-radius: 12px; background: #2563EB; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center">3</span>
+</a>
+<button aria-label="Take photo" style="width: 84px; height: 84px; box-sizing: border-box; border-radius: 42px; border: 4px solid #FFFFFF; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center"><span style="width: 66px; height: 66px; border-radius: 33px; background: #FFFFFF"></span></button>
+<a href="Document.dc.html" style="justify-self: end; height: 48px; padding: 0 22px; border-radius: 24px; background: #2563EB; color: #FFFFFF; font-size: 15px; font-weight: 700; text-decoration: none; display: flex; align-items: center">Done</a>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+
+};
+}
+}
+</script>
+</body>
+</html>
