@@ -1,0 +1,31 @@
+{
+  "identifier" : "0FC0A001",
+  "nonRenewingSubscriptions" : [
+    { "displayPrice" : "3.99", "familyShareable" : false, "internalID" : "0FC00014",
+      "localizations" : [ { "description" : "All tools for 14 days", "displayName" : "14-day pass", "locale" : "en_US" } ],
+      "productID" : "com.digitalamit4.alldocreader.pass14", "referenceName" : "Pass 14", "type" : "NonRenewingSubscription" }
+  ],
+  "products" : [ ],
+  "settings" : { "_locale" : "en_US", "_storefront" : "USA", "_timeRate" : 0 },
+  "subscriptionGroups" : [
+    { "id" : "0FC0B001", "localizations" : [ ], "name" : "OFC Premium",
+      "subscriptions" : [
+        { "adHocOffers" : [ ], "codeOffers" : [ ], "displayPrice" : "1.99", "familyShareable" : false, "groupNumber" : 1, "internalID" : "0FC00001",
+          "introductoryOffer" : { "internalID" : "0FC01001", "numberOfPeriods" : 1, "paymentMode" : "free", "subscriptionPeriod" : "P1W" },
+          "localizations" : [ { "description" : "All tools", "displayName" : "Weekly", "locale" : "en_US" } ],
+          "productID" : "com.digitalamit4.alldocreader.weekly", "recurringSubscriptionPeriod" : "P1W", "referenceName" : "Weekly",
+          "subscriptionGroupID" : "0FC0B001", "type" : "RecurringSubscription" },
+        { "adHocOffers" : [ ], "codeOffers" : [ ], "displayPrice" : "6.99", "familyShareable" : false, "groupNumber" : 1, "internalID" : "0FC00002",
+          "introductoryOffer" : { "internalID" : "0FC01002", "numberOfPeriods" : 1, "paymentMode" : "free", "subscriptionPeriod" : "P1W" },
+          "localizations" : [ { "description" : "All tools", "displayName" : "Monthly", "locale" : "en_US" } ],
+          "productID" : "com.digitalamit4.alldocreader.monthly", "recurringSubscriptionPeriod" : "P1M", "referenceName" : "Monthly",
+          "subscriptionGroupID" : "0FC0B001", "type" : "RecurringSubscription" },
+        { "adHocOffers" : [ ], "codeOffers" : [ ], "displayPrice" : "19.99", "familyShareable" : false, "groupNumber" : 1, "internalID" : "0FC00003",
+          "introductoryOffer" : { "internalID" : "0FC01003", "numberOfPeriods" : 1, "paymentMode" : "free", "subscriptionPeriod" : "P1W" },
+          "localizations" : [ { "description" : "All tools", "displayName" : "Yearly", "locale" : "en_US" } ],
+          "productID" : "com.digitalamit4.alldocreader.yearly", "recurringSubscriptionPeriod" : "P1Y", "referenceName" : "Yearly",
+          "subscriptionGroupID" : "0FC0B001", "type" : "RecurringSubscription" }
+      ] }
+  ],
+  "version" : { "major" : 3, "minor" : 0 }
+}
