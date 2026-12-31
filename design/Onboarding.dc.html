@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scanly onboarding</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; position: relative; overflow: hidden; background: #FFFFFF; color: #0F172A">
+<div style="margin: 56px 20px 0; height: 250px; flex: none; border-radius: 28px; background: #DBEAFE; overflow: hidden">
+<svg aria-hidden="true" width="350" height="250" viewBox="0 0 350 250" fill="none">
+<circle cx="60" cy="210" r="70" fill="#BFDBFE"/>
+<circle cx="310" cy="40" r="46" fill="#BFDBFE"/>
+<g transform="rotate(-8 115 135)">
+<rect x="50" y="50" width="130" height="170" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2"/>
+<path d="M66 76h60" stroke="#0F172A" stroke-width="6" stroke-linecap="round"/>
+<path d="M66 100h98M66 116h98M66 132h70M66 156h98M66 172h98M66 188h54" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+</g>
+<rect x="176" y="24" width="124" height="204" rx="24" fill="#0F172A"/>
+<rect x="184" y="34" width="108" height="184" rx="16" fill="#1E293B"/>
+<rect x="204" y="62" width="68" height="94" rx="4" fill="#FFFFFF"/>
+<path d="M214 78h30" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/>
+<path d="M214 92h48M214 102h48M214 112h34M214 128h48M214 138h28" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+<path d="M196 70V54h16M264 54h16v16M280 148v16h-16M212 164h-16v-16" stroke="#60A5FA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M194 109h88" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/>
+<circle cx="238" cy="194" r="13" fill="#FFFFFF"/>
+<circle cx="238" cy="194" r="9" fill="#2563EB"/>
+</svg>
+</div>
+<h1 style="margin: 24px 20px 0; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.5px">Scan paper into clean PDFs</h1>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 20px 20px 0">
+<sc-for list="{{ benefits }}" as="b" hint-placeholder-count="3">
+<div style="height: 60px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; padding: 0 12px; display: flex; align-items: center; gap: 12px">
+<span style="width: 40px; height: 40px; border-radius: 13px; background: #DBEAFE; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ b.icon }}"/></svg></span>
+<span style="flex: 1"><span style="display: block; font-size: 15px; font-weight: 600">{{ b.title }}</span><span style="display: block; font-size: 13px; color: #475569; margin-top: 2px">{{ b.text }}</span></span>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: center; gap: 6px; margin-top: 20px">
+<span style="width: 22px; height: 8px; border-radius: 4px; background: #2563EB"></span><span style="width: 8px; height: 8px; border-radius: 4px; background: #94A3B8"></span><span style="width: 8px; height: 8px; border-radius: 4px; background: #94A3B8"></span>
+</div>
+<a href="Main.dc.html" style="margin: 22px 20px 0; height: 54px; flex: none; border-radius: 18px; background: #2563EB; color: #FFFFFF; font-size: 17px; font-weight: 700; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px">Get started<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+<a href="Main.dc.html" style="margin: 4px 20px 0; height: 44px; flex: none; font-size: 15px; font-weight: 600; color: #475569; text-decoration: none; display: flex; align-items: center; justify-content: center">Skip</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+benefits: [
+{ title: 'Auto edges', text: 'Finds the page and crops it for you', icon: 'M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M4 12h16' },
+{ title: 'Text from pictures', text: 'Copy or share the words in a photo', icon: 'M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M8 9h8M8 12h8M8 15h5' },
+{ title: 'Sign and protect', text: 'Signature, watermark and PDF password', icon: 'M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

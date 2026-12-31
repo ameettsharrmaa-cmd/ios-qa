@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scanly export PDF</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; position: relative; overflow: hidden; background: #FFFFFF; color: #0F172A">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px">
+<div style="padding: 68px 20px 0; font-size: 18px; font-weight: 700">Meeting notes</div>
+<div style="padding: 10px 20px 0; font-size: 13px; color: #475569">2 pages · Dec 26</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 16px 20px 0">
+<div style="height: 224px; box-sizing: border-box; border-radius: 18px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; box-sizing: border-box; padding: 22px 18px; display: flex; flex-direction: column; gap: 9px"><span style="height: 6px; border-radius: 3px; background: #0F172A; width: 62%"></span><span style="height: 4px; border-radius: 2px; background: #94A3B8"></span><span style="height: 4px; border-radius: 2px; background: #94A3B8; width: 88%"></span><span style="height: 4px; border-radius: 2px; background: #94A3B8; width: 70%"></span></div>
+<div style="height: 224px; box-sizing: border-box; border-radius: 18px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; box-sizing: border-box; padding: 22px 18px; display: flex; flex-direction: column; gap: 9px"><span style="height: 6px; border-radius: 3px; background: #0F172A; width: 44%"></span><span style="height: 4px; border-radius: 2px; background: #94A3B8"></span><span style="height: 4px; border-radius: 2px; background: #94A3B8; width: 94%"></span><span style="height: 4px; border-radius: 2px; background: #94A3B8; width: 56%"></span></div>
+</div>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; background: #0F172A; opacity: 0.600"></div>
+<div role="dialog" aria-label="Export PDF" style="position: absolute; left: 0; right: 0; bottom: 0; height: 439px; box-sizing: border-box; background: #FFFFFF; border-radius: 28px 28px 0 0; padding: 12px 20px 34px">
+<div style="width: 40px; height: 5px; border-radius: 3px; background: #94A3B8; margin: 0 auto 14px"></div>
+<h1 style="margin: 0 0 14px; font-size: 20px; line-height: 28px; font-weight: 700">Export PDF</h1>
+<div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; box-sizing: border-box; height: 116px; padding: 4px 14px 14px">
+<div style="height: 52px; display: flex; align-items: center; gap: 12px"><span style="width: 36px; height: 36px; flex: none; border-radius: 12px; background: #DBEAFE; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7zM10 13h6M10 17h6"/></svg></span><span style="flex: 1; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px">Text watermark<span style="font-size: 11px; font-weight: 700; background: #0F172A; color: #FACC15; border-radius: 8px; padding: 2px 6px">PRO</span></span><button role="switch" aria-checked="true" aria-label="Text watermark" style="width: 52px; height: 44px; border: 0; background: transparent; padding: 0; display: flex; align-items: center"><span style="width: 52px; height: 32px; box-sizing: border-box; border-radius: 16px; background: #2563EB; padding: 3px; display: flex; justify-content: flex-end"><span style="width: 26px; height: 26px; border-radius: 13px; background: #FFFFFF"></span></span></button></div>
+<input aria-label="Watermark text" value="CONFIDENTIAL" style="width: 100%; height: 46px; box-sizing: border-box; border: 1px solid #94A3B8; border-radius: 12px; background: #FFFFFF; padding: 0 14px; font-family: inherit; font-size: 15px; font-weight: 600; letter-spacing: 1px; color: #0F172A">
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; box-sizing: border-box; height: 60px; margin-top: 10px; padding: 0 14px; display: flex; align-items: center; gap: 12px"><span style="width: 36px; height: 36px; flex: none; border-radius: 12px; background: #DBEAFE; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/></svg></span><span style="flex: 1; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px">Password<span style="font-size: 11px; font-weight: 700; background: #0F172A; color: #FACC15; border-radius: 8px; padding: 2px 6px">PRO</span></span><button role="switch" aria-checked="false" aria-label="Password" style="width: 52px; height: 44px; border: 0; background: transparent; padding: 0; display: flex; align-items: center"><span style="width: 52px; height: 32px; box-sizing: border-box; border-radius: 16px; background: #64748B; padding: 3px; display: flex; justify-content: flex-start"><span style="width: 26px; height: 26px; border-radius: 13px; background: #FFFFFF"></span></span></button></div>
+<div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; box-sizing: border-box; height: 64px; margin-top: 10px; padding: 0 14px; display: flex; align-items: center; gap: 12px"><span style="width: 36px; height: 36px; flex: none; border-radius: 12px; background: #DBEAFE; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7zM14 3v5h5"/></svg></span><span style="flex: 1"><span style="display: block; font-size: 15px; font-weight: 600">Meeting notes.pdf</span><span style="display: block; font-size: 13px; color: #475569; margin-top: 2px">2 pages</span></span><span style="font-size: 14px; font-weight: 600; color: #475569">168 KB</span></div>
+<div style="margin-top: 18px; display: grid; grid-template-columns: 116px 1fr; gap: 10px">
+<a href="Document.dc.html" style="height: 54px; box-sizing: border-box; border-radius: 18px; background: #FFFFFF; border: 1px solid #E2E8F0; color: #0F172A; font-size: 16px; font-weight: 600; text-decoration: none; display: flex; align-items: center; justify-content: center">Cancel</a>
+<button style="height: 54px; border: 0; border-radius: 18px; background: #2563EB; color: #FFFFFF; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg>Export &amp; share</button>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+
+};
+}
+}
+</script>
+</body>
+</html>

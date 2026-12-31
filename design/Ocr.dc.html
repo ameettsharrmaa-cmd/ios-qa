@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scanly extract text</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; position: relative; overflow: hidden; background: #FFFFFF; color: #0F172A">
+<div style="padding: 56px 12px 0; height: 104px; box-sizing: border-box; flex: none; display: flex; align-items: center; gap: 4px">
+<a href="Tools.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #0F172A"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a>
+<h1 style="margin: 0; flex: 1; font-size: 18px; font-weight: 700; color: #0F172A">Extract text</h1>
+
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 22px; box-sizing: border-box; margin: 12px 20px 0; height: 144px; flex: none; padding: 14px; display: flex; align-items: center; gap: 16px">
+<svg aria-hidden="true" width="86" height="114" viewBox="0 0 86 114" fill="none">
+<rect x="0" y="0" width="86" height="114" rx="10" fill="#E2E8F0"/>
+<path d="M16 10h54v92l-6.750-5-6.750 5-6.750-5-6.750 5-6.750-5-6.750 5-6.750-5-6.750 5z" fill="#FFFFFF"/>
+<path d="M30 24h26" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/>
+<path d="M24 40h22M24 52h26M24 64h18" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+<path d="M54 40h8M54 52h8M54 64h8" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+<path d="M24 80h14M50 80h12" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/>
+</svg>
+<div style="flex: 1; min-width: 0">
+<div style="font-size: 13px; color: #475569">Picked image</div>
+<div style="font-size: 16px; font-weight: 700; margin-top: 2px">Cafe receipt</div>
+<button style="margin-top: 12px; height: 44px; padding: 0 14px; border: 0; border-radius: 14px; background: #DBEAFE; color: #1D4ED8; font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 16l4.500-4.500 3.500 3.500 3-3 5 5M9 9h.01"/></svg>Pick another image</button>
+</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 22px; box-sizing: border-box; margin: 14px 20px 0; height: 310px; flex: none; padding: 16px">
+<div style="height: 24px; display: flex; align-items: center; justify-content: space-between">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700">Recognised text</h2>
+<span style="font-size: 12px; font-weight: 700; color: #1D4ED8; background: #DBEAFE; border-radius: 8px; padding: 4px 8px">4 lines</span>
+</div>
+<div style="margin-top: 10px; height: 176px; box-sizing: border-box; border-radius: 14px; background: #FFFFFF; border: 1px solid #E2E8F0; padding: 0 14px">
+<sc-for list="{{ lines }}" as="line" hint-placeholder-count="4">
+<div style="height: 42px; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: {{ line.weight }}; border-bottom: 1px solid {{ line.rule }}"><span>{{ line.left }}</span><span>{{ line.right }}</span></div>
+</sc-for>
+</div>
+<div style="margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
+<button style="height: 50px; box-sizing: border-box; border-radius: 16px; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; border: 0; background: #DBEAFE; color: #1D4ED8"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h10v11H9zM5 15V4h10"/></svg>Copy</button>
+<button style="height: 50px; box-sizing: border-box; border-radius: 16px; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; border: 0; background: #2563EB; color: #FFFFFF"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg>Share</button>
+</div>
+</div>
+<div style="margin: 14px 20px 0; font-size: 13px; line-height: 18px; color: #475569; text-align: center">Tip: good light gives cleaner text.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+lines: [
+{ left: 'Coffee House', right: '', weight: '700', rule: '#E2E8F0' },
+{ left: '2x Latte', right: '9.00', weight: '500', rule: '#E2E8F0' },
+{ left: '1x Croissant', right: '4.50', weight: '500', rule: '#E2E8F0' },
+{ left: 'TOTAL', right: '13.50', weight: '700', rule: 'transparent' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scanly QR scanner</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; position: relative; overflow: hidden; background: #0B1220; color: #FFFFFF">
+<div style="padding: 56px 16px 0; height: 104px; box-sizing: border-box; flex: none; display: flex; align-items: center; gap: 12px">
+<a href="Tools.dc.html" aria-label="Close" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: #1E293B; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+<h1 style="margin: 0; flex: 1; text-align: center; font-size: 18px; font-weight: 700; color: #FFFFFF">QR scanner</h1>
+<button aria-label="Flash" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: #1E293B; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></button>
+</div>
+<div style="margin-top: 16px; height: 20px; flex: none; text-align: center; font-size: 14px; line-height: 20px; color: #E2E8F0">Point the camera at a QR code</div>
+<svg aria-hidden="true" width="260" height="260" viewBox="0 0 260 260" fill="none" style="position: absolute; top: 190px; left: 65px">
+<rect x="4" y="4" width="252" height="252" rx="30" fill="#16213A"/>
+<rect x="50" y="50" width="160" height="160" rx="14" fill="#FFFFFF"/>
+<rect x="62" y="62" width="42" height="42" rx="6" fill="#0F172A"/><rect x="70" y="70" width="26" height="26" rx="3" fill="#FFFFFF"/><rect x="76" y="76" width="14" height="14" rx="2" fill="#0F172A"/><rect x="156" y="62" width="42" height="42" rx="6" fill="#0F172A"/><rect x="164" y="70" width="26" height="26" rx="3" fill="#FFFFFF"/><rect x="170" y="76" width="14" height="14" rx="2" fill="#0F172A"/><rect x="62" y="156" width="42" height="42" rx="6" fill="#0F172A"/><rect x="70" y="164" width="26" height="26" rx="3" fill="#FFFFFF"/><rect x="76" y="170" width="14" height="14" rx="2" fill="#0F172A"/>
+<path d="M114 62h10v10h-10zM134 62h10v10h-10zM124 72h10v10h-10zM114 92h10v10h-10zM134 82h10v10h-10zM62 114h10v10h-10zM82 124h10v10h-10zM102 114h10v10h-10zM122 114h10v10h-10zM142 124h10v10h-10zM162 114h10v10h-10zM186 114h10v10h-10zM72 134h10v10h-10zM92 134h10v10h-10zM112 134h10v10h-10zM132 144h10v10h-10zM152 144h10v10h-10zM172 154h10v10h-10zM186 134h10v10h-10zM112 164h10v10h-10zM132 174h10v10h-10zM152 164h10v10h-10zM152 186h10v10h-10zM172 174h10v10h-10zM186 186h10v10h-10zM112 186h10v10h-10zM122 102h10v10h-10z" fill="#0F172A"/>
+<path d="M4 54V34a30 30 0 0 1 30-30h20M206 4h20a30 30 0 0 1 30 30v20M256 206v20a30 30 0 0 1-30 30h-20M54 256H34a30 30 0 0 1-30-30v-20" stroke="#3B82F6" stroke-width="6" stroke-linecap="round"/>
+<path d="M30 130h200" stroke="#60A5FA" stroke-width="3" stroke-linecap="round"/>
+</svg>
+<div style="position: absolute; left: 0; right: 0; top: 474px; display: flex; justify-content: center">
+<span style="height: 34px; padding: 0 14px; border-radius: 17px; background: #1E293B; color: #FFFFFF; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 4px; background: #4ADE80"></span>Code detected</span>
+</div>
+<div style="position: absolute; left: 16px; right: 16px; bottom: 34px; height: 150px; box-sizing: border-box; border-radius: 24px; background: #FFFFFF; color: #0F172A; padding: 18px">
+<div style="height: 48px; display: flex; align-items: center; gap: 12px">
+<span style="width: 44px; height: 44px; flex: none; border-radius: 14px; background: #DBEAFE; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></svg></span>
+<div style="min-width: 0"><div style="font-size: 13px; font-weight: 600; color: #475569">Link found</div><div style="font-size: 16px; font-weight: 700; margin-top: 2px">https://example.com/menu</div></div>
+</div>
+<div style="margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
+<button style="height: 50px; box-sizing: border-box; border-radius: 16px; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; border: 0; background: #DBEAFE; color: #1D4ED8"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h10v11H9zM5 15V4h10"/></svg>Copy</button>
+<button style="height: 50px; box-sizing: border-box; border-radius: 16px; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; border: 0; background: #2563EB; color: #FFFFFF"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5M19 5l-8 8M11 6H6v12h12v-5"/></svg>Open</button>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+
+};
+}
+}
+</script>
+</body>
+</html>

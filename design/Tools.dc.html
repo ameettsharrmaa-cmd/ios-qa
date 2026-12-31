@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scanly documents</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; color: #0F172A; display: flex; flex-direction: column; position: relative; overflow: hidden">
+<div style="padding: 60px 20px 12px; display: flex; align-items: flex-end; justify-content: space-between">
+<div><h1 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.5px">Documents</h1>
+<div style="font-size: 13px; color: #475569; margin-top: 4px">5 files on this iPhone</div></div>
+<a href="Scan.dc.html" aria-label="New scan" style="width: 48px; height: 48px; border-radius: 16px; background: #2563EB; display: flex; align-items: center; justify-content: center; text-decoration: none">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></a>
+</div>
+<label style="margin: 0 20px; height: 48px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E2E8F0; display: flex; align-items: center; gap: 10px; padding: 0 14px">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/></svg>
+<input aria-label="Search documents" placeholder="Search documents" style="border: 0; outline: 0; flex: 1; font-size: 15px; font-family: inherit; background: transparent; color: #0F172A">
+</label>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 16px 20px 0">
+<sc-for list="{{ docs }}" as="doc" hint-placeholder-count="5">
+<a href="Document.dc.html" style="text-decoration: none; color: #0F172A; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; padding: 10px; display: flex; align-items: center; gap: 12px">
+<span style="width: 52px; height: 68px; border-radius: 8px; background: #F1F5F9; border: 1px solid #E2E8F0; display: flex; flex-direction: column; gap: 4px; padding: 8px 6px; box-sizing: border-box">
+<span style="height: 4px; border-radius: 2px; background: #0F172A; width: 70%"></span><span style="height: 3px; border-radius: 2px; background: #94A3B8"></span><span style="height: 3px; border-radius: 2px; background: #94A3B8; width: 80%"></span><span style="height: 3px; border-radius: 2px; background: #94A3B8; width: 60%"></span></span>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 600">{{ doc.name }}</span><span style="display: block; font-size: 13px; color: #475569; margin-top: 3px">{{ doc.meta }}</span></span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+</a>
+</sc-for>
+</div>
+<nav style="position: absolute; left: 16px; right: 16px; bottom: 24px; height: 68px; border-radius: 26px; background: #FFFFFF; border: 1px solid #E2E8F0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center">
+<sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="4">
+<a href="{{ tab.href }}" style="text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: {{ tab.color }}; min-height: 44px; justify-content: center">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{ tab.color }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ tab.icon }}"/></svg>{{ tab.label }}</a>
+</sc-for>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+docs: [
+{ name: 'Invoice 1042', meta: '1 page · Today, 10:24' },
+{ name: 'Meeting notes', meta: '2 pages · Yesterday' },
+{ name: 'Cafe receipt', meta: '1 page · Dec 25' },
+{ name: 'Rent agreement', meta: '6 pages · Dec 21' },
+{ name: 'ID card', meta: '2 pages · Dec 18' }
+],
+tabs: [
+{ label: 'Home', href: 'Main.dc.html', color: '#475569', icon: 'M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z' },
+{ label: 'Documents', href: 'Tools.dc.html', color: '#1D4ED8', icon: 'M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14 3v5h5M9 13h6M9 17h6' },
+{ label: 'Favorites', href: 'Favorites.dc.html', color: '#475569', icon: 'M12 4l2.500 5 5.500.800-4 3.900.900 5.500L12 16.600 7.100 19.200l.900-5.500-4-3.900 5.500-.800z' },
+{ label: 'Settings', href: 'Settings.dc.html', color: '#475569', icon: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM4 12h2M18 12h2M12 4v2M12 18v2M6.300 6.300l1.400 1.400M16.300 16.300l1.400 1.400M6.300 17.700l1.400-1.400M16.300 7.700l1.400-1.400' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scanly draw signature</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; position: relative; overflow: hidden; background: #FFFFFF; color: #0F172A">
+<div style="padding: 56px 12px 0; height: 104px; box-sizing: border-box; flex: none; display: flex; align-items: center; gap: 4px">
+<a href="Tools.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #0F172A"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a>
+<h1 style="margin: 0; flex: 1; font-size: 18px; font-weight: 700; color: #0F172A">Draw signature</h1>
+<span style="margin-right: 8px"><span style="font-size: 11px; font-weight: 700; background: #0F172A; color: #FACC15; border-radius: 8px; padding: 2px 6px">PRO</span></span>
+</div>
+<div style="margin: 8px 20px 0; height: 40px; flex: none; font-size: 14px; line-height: 20px; color: #475569">Sign with your finger inside the box. Draw it once, then place it on any page.</div>
+<div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 22px; box-sizing: border-box; margin: 16px 20px 0; height: 300px; flex: none; overflow: hidden">
+<svg aria-hidden="true" width="348" height="298" viewBox="0 0 350 300" fill="none">
+<path d="M30 236h290" stroke="#94A3B8" stroke-width="2" stroke-dasharray="6 8" stroke-linecap="round"/>
+<path d="M34 214l12 12M46 214l-12 12" stroke="#64748B" stroke-width="2.500" stroke-linecap="round"/>
+<path d="M62 196c20-60 45-112 60-112 14 0-6 72-18 112 20-40 40-62 52-62 12 0 2 34 8 46 6 10 22-8 34-30 6-12 14-16 16-6 2 12-6 30 4 34 12 4 26-22 38-40-4 22 0 40 12 40 16 0 30-26 44-44" stroke="#1D4ED8" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M92 222c70-18 140-24 226-20" stroke="#1D4ED8" stroke-width="3.500" stroke-linecap="round"/>
+</svg>
+</div>
+<div style="margin: 18px 20px 0; height: 44px; flex: none; display: flex; align-items: center; gap: 6px">
+<span style="width: 86px; font-size: 14px; font-weight: 600">Ink colour</span>
+<button aria-label="Black ink" aria-pressed="false" style="width: 44px; height: 44px; border: 0; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center"><span style="width: 30px; height: 30px; border-radius: 15px; background: #0F172A; box-shadow: none"></span></button>
+<button aria-label="Blue ink" aria-pressed="true" style="width: 44px; height: 44px; border: 0; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center"><span style="width: 30px; height: 30px; border-radius: 15px; background: #1D4ED8; box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 6px #2563EB"></span></button>
+<button aria-label="Red ink" aria-pressed="false" style="width: 44px; height: 44px; border: 0; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center"><span style="width: 30px; height: 30px; border-radius: 15px; background: #DC2626; box-shadow: none"></span></button>
+</div>
+<div style="margin: 10px 20px 0; height: 44px; flex: none; display: flex; align-items: center; gap: 12px">
+<span style="width: 80px; font-size: 14px; font-weight: 600">Thickness</span>
+<span style="width: 6px; height: 6px; border-radius: 3px; background: #475569"></span>
+<div role="slider" tabindex="0" aria-label="Thickness" aria-valuemin="1" aria-valuemax="10" aria-valuenow="4" style="flex: 1; height: 44px; position: relative">
+<span style="position: absolute; left: 0; right: 0; top: 19px; height: 6px; border-radius: 3px; background: #CBD5E1"></span>
+<span style="position: absolute; left: 0; width: 40%; top: 19px; height: 6px; border-radius: 3px; background: #2563EB"></span>
+<span style="position: absolute; left: 40%; margin-left: -14px; top: 8px; width: 28px; height: 28px; box-sizing: border-box; border-radius: 14px; background: #FFFFFF; border: 2px solid #2563EB"></span>
+</div>
+<span style="width: 14px; height: 14px; border-radius: 7px; background: #475569"></span>
+</div>
+<div style="position: absolute; left: 20px; right: 20px; bottom: 34px; display: grid; grid-template-columns: 116px 1fr; gap: 10px">
+<button style="height: 54px; box-sizing: border-box; border-radius: 18px; background: #FFFFFF; border: 1px solid #E2E8F0; color: #0F172A; font-size: 16px; font-weight: 600">Clear</button>
+<button style="height: 54px; border: 0; border-radius: 18px; background: #2563EB; color: #FFFFFF; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Save signature</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+
+};
+}
+}
+</script>
+</body>
+</html>
